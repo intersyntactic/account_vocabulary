@@ -1,5 +1,5 @@
-import 'package:is_sign_in_vocabulary/bot_pool.dart';
-import 'package:is_sign_in_vocabulary/is_sign_in_vocabulary.dart';
+import 'package:is_account_vocabulary/bot_pool.dart';
+import 'package:is_account_vocabulary/is_account_vocabulary.dart';
 import 'package:test/test.dart';
 
 /// A value a sender could paste in place of a name. Each refused value
@@ -21,8 +21,8 @@ void main() {
   };
 
   for (final MapEntry(key: description, value: json) in refusedValues.entries) {
-    test('decodeSignIn refuses $description without repeating it', () {
-      expect(() => decodeSignIn(json), throwsA(_refusalWithoutSecret));
+    test('decodeAccount refuses $description without repeating it', () {
+      expect(() => decodeAccount(json), throwsA(_refusalWithoutSecret));
     });
 
     test('decodeBotPool refuses $description without repeating it', () {

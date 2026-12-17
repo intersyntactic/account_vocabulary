@@ -1,10 +1,10 @@
-name: is_sign_in_vocabulary
+name: is_account_vocabulary
 description: >-
-  A sign-in by name: which of the person's accounts a request goes out as,
-  never the secret, and the pool of bot sign-ins one is leased from, with
-  their JSON.
-version: 0.1.4
-repository: https://github.com/intersyntactic/sign_in_vocabulary
+  An account by name: which of the person's accounts on an outside platform
+  a request goes out as, never the secret, and the pool of bot accounts one
+  is leased from, with their JSON.
+version: 0.2.0
+repository: https://github.com/intersyntactic/account_vocabulary
 
 environment:
   sdk: ^3.13.0

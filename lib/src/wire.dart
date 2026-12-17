@@ -1,4 +1,4 @@
-import 'sign_in.dart';
+import 'account.dart';
 
 /// Refuses [field] as [what]. Every decode refusal in this file goes
 /// through here, and it is never given the refused value: a sender could
@@ -14,9 +14,9 @@ String _string(Object? json, String field) => switch (json) {
   _ => _refused(field, 'not a string'),
 };
 
-// SignIn
+// Account
 
-Object? encodeSignIn(SignIn signIn) => signIn.name;
+Object? encodeAccount(Account account) => account.name;
 
-SignIn decodeSignIn(Object? json, [String field = 'signIn']) =>
-    SignIn.parse(_string(json, field)) ?? _refused(field, 'not a sign-in');
+Account decodeAccount(Object? json, [String field = 'account']) =>
+    Account.parse(_string(json, field)) ?? _refused(field, 'not an account');
