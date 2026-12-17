@@ -7,7 +7,7 @@ import 'package:test/test.dart';
 
 /// The files that decode, each with its public decoders by name.
 const _decoderFiles = {
-  'lib/src/wire.dart': {'decodeSignIn'},
+  'lib/src/wire.dart': {'decodeAccount'},
   'lib/src/bot_pool.dart': {'decodeBotPool'},
 };
 

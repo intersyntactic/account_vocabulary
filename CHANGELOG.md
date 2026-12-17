@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0
+
+- The package is renamed from `is_sign_in_vocabulary` to
+  `is_account_vocabulary`, and `SignIn`, `encodeSignIn` and `decodeSignIn`
+  become `Account`, `encodeAccount` and `decodeAccount`. The main library is
+  `package:is_account_vocabulary/is_account_vocabulary.dart`; `BotPool` is
+  unchanged, at `package:is_account_vocabulary/bot_pool.dart`. A refused
+  account reads `account: not an account`. The JSON is unchanged: a bare
+  string either way.
+
 ## 0.1.4
 
 - `decodeSignIn` and `decodeBotPool` no longer repeat the refused value in

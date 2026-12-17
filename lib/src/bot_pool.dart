@@ -1,4 +1,4 @@
-/// A pool of bot sign-ins, by name, such as `teams`, that a trajectory
+/// A pool of bot accounts, by name, such as `teams`, that a trajectory
 /// leases one bot from. A rule names the pool, never the bot, since it is
 /// written before any bot is leased.
 final class BotPool {

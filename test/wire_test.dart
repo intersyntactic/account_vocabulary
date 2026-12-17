@@ -1,16 +1,16 @@
-import 'package:is_sign_in_vocabulary/bot_pool.dart';
-import 'package:is_sign_in_vocabulary/is_sign_in_vocabulary.dart';
+import 'package:is_account_vocabulary/bot_pool.dart';
+import 'package:is_account_vocabulary/is_account_vocabulary.dart';
 import 'package:test/test.dart';
 
 void main() {
-  group('SignIn', () {
+  group('Account', () {
     test('round-trips', () {
-      final signIn = SignIn.parse('some-bot')!;
-      expect(decodeSignIn(encodeSignIn(signIn)), signIn);
+      final account = Account.parse('some-bot')!;
+      expect(decodeAccount(encodeAccount(account)), account);
     });
 
     test('refuses an invalid name', () {
-      expect(() => decodeSignIn('Not Valid'), throwsFormatException);
+      expect(() => decodeAccount('Not Valid'), throwsFormatException);
     });
   });
 
