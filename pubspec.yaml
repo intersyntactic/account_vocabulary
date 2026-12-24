@@ -10,7 +10,7 @@ environment:
   sdk: ^3.13.0
 
 dependencies:
-  is_refusal_vocabulary: ^0.2.0
+  checked_json: ^0.7.7
 
 dev_dependencies:
   analyzer: ^14.7.0

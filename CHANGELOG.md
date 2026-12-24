@@ -2,17 +2,15 @@
 
 ## 0.3.0
 
-- `decodeAccount` and `decodeBotPool` refuse with is_refusal_vocabulary's
-  `Refusal` instead of a bare `FormatException`. A `Refusal` is still a
-  `FormatException`, so an `on FormatException` catch still catches it. Its
-  words come only from an enum in this package, so no text a sender wrote
-  can reach the message. They read `` `account` is not an account `` and
-  `` `botPool` is not a bot pool ``.
-- Breaking: the optional `field` argument of both decoders, a run-time
-  string that reached the message, becomes an optional `RefusablePart`. A
-  caller reading the value from another key passes a part from its own
-  enum naming that key: `decodeAccount(json.raw('goesAs'), Part.goesAs)`.
-  A dotted path such as `rules[3].goesAs` can no longer be named.
+- Breaking: `decodeAccount` and `decodeBotPool` take a checked_json
+  `JsonValue` instead of an `Object?` and a `field` string. A caller passes
+  the value as it read it, `allows.value('goesAs')`, and a refusal is a
+  `JsonFieldException` naming the whole path it was read from:
+  `` `allows.goesAs` is not an account ``. The `field` string, the one
+  run-time string that reached a refusal's message, is gone; a refusal's
+  words are now the read's own constant keys and a constant phrase.
+- is_lint_rules' `no_format_exception_but_refusal` and
+  `no_bound_catch_but_refusal` are on.
 
 ## 0.2.0
 

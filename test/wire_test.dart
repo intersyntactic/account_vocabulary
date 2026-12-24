@@ -1,55 +1,37 @@
+import 'package:checked_json/checked_json.dart';
 import 'package:is_account_vocabulary/bot_pool.dart';
 import 'package:is_account_vocabulary/is_account_vocabulary.dart';
-import 'package:is_refusal_vocabulary/is_refusal_vocabulary.dart';
 import 'package:test/test.dart';
 
-enum _CallerPart implements RefusablePart {
-  goesAs('goesAs', 'an account'),
-  pool('pool', 'a bot pool');
+/// [json] as the value of `goesAs` in an object under `allows`, read the
+/// way a caller reads it.
+JsonValue _goesAs(Object? json) => JsonValue.parse({
+  'allows': {'goesAs': json},
+}).asObject().object('allows').value('goesAs');
 
-  const _CallerPart(this.field, this.wanted);
-
-  @override
-  final String field;
-
-  @override
-  final String wanted;
-}
+/// Matches a [JsonFieldException] whose message is [message].
+Matcher _refusal(String message) => throwsA(
+  isA<JsonFieldException>().having((e) => e.message, 'message', message),
+);
 
 void main() {
   group('Account', () {
     test('round-trips', () {
       final account = Account.parse('some-bot')!;
-      expect(decodeAccount(encodeAccount(account)), account);
+      expect(decodeAccount(JsonValue.parse(encodeAccount(account))), account);
     });
 
-    test('refuses an invalid name', () {
-      expect(() => decodeAccount('Not Valid'), throwsA(isA<Refusal>()));
-    });
-
-    test('says which part it refused and what it wanted', () {
+    test('refuses an invalid name at the path it was read from', () {
       expect(
-        () => decodeAccount(7),
-        throwsA(
-          isA<Refusal>().having(
-            (r) => r.message,
-            'message',
-            '`account` is not an account',
-          ),
-        ),
+        () => decodeAccount(_goesAs('Not Valid')),
+        _refusal('`allows.goesAs` is not an account'),
       );
     });
 
-    test('names the part a caller passes', () {
+    test('refuses a value that is not a string', () {
       expect(
-        () => decodeAccount('Not Valid', _CallerPart.goesAs),
-        throwsA(
-          isA<Refusal>().having(
-            (r) => r.message,
-            'message',
-            '`goesAs` is not an account',
-          ),
-        ),
+        () => decodeAccount(_goesAs(7)),
+        _refusal('`allows.goesAs` is not an account'),
       );
     });
   });
@@ -57,36 +39,13 @@ void main() {
   group('BotPool', () {
     test('round-trips', () {
       final pool = BotPool.parse('teams')!;
-      expect(decodeBotPool(encodeBotPool(pool)), pool);
+      expect(decodeBotPool(JsonValue.parse(encodeBotPool(pool))), pool);
     });
 
-    test('refuses an invalid name', () {
-      expect(() => decodeBotPool('Teams Pool'), throwsA(isA<Refusal>()));
-    });
-
-    test('says which part it refused and what it wanted', () {
+    test('refuses an invalid name at the path it was read from', () {
       expect(
-        () => decodeBotPool(7),
-        throwsA(
-          isA<Refusal>().having(
-            (r) => r.message,
-            'message',
-            '`botPool` is not a bot pool',
-          ),
-        ),
-      );
-    });
-
-    test('names the part a caller passes', () {
-      expect(
-        () => decodeBotPool('Teams Pool', _CallerPart.pool),
-        throwsA(
-          isA<Refusal>().having(
-            (r) => r.message,
-            'message',
-            '`pool` is not a bot pool',
-          ),
-        ),
+        () => decodeBotPool(_goesAs('Teams Pool')),
+        _refusal('`allows.goesAs` is not a bot pool'),
       );
     });
   });
