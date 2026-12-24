@@ -19,9 +19,14 @@ enum _AccountPart implements RefusablePart {
 
 Object? encodeAccount(Account account) => account.name;
 
-Account decodeAccount(Object? json) =>
+/// [json] as an account, or a refusal of [part]. A caller reading the value
+/// from a key other than `account` passes its own part, naming that key.
+Account decodeAccount(
+  Object? json, [
+  RefusablePart part = _AccountPart.account,
+]) =>
     switch (json) {
       final String s => Account.parse(s),
       _ => null,
     } ??
-    (throw const Refusal.of(_AccountPart.account));
+    (throw Refusal.of(part));

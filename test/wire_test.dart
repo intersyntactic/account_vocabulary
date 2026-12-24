@@ -3,6 +3,19 @@ import 'package:is_account_vocabulary/is_account_vocabulary.dart';
 import 'package:is_refusal_vocabulary/is_refusal_vocabulary.dart';
 import 'package:test/test.dart';
 
+enum _CallerPart implements RefusablePart {
+  goesAs('goesAs', 'an account'),
+  pool('pool', 'a bot pool');
+
+  const _CallerPart(this.field, this.wanted);
+
+  @override
+  final String field;
+
+  @override
+  final String wanted;
+}
+
 void main() {
   group('Account', () {
     test('round-trips', () {
@@ -22,6 +35,19 @@ void main() {
             (r) => r.message,
             'message',
             '`account` is not an account',
+          ),
+        ),
+      );
+    });
+
+    test('names the part a caller passes', () {
+      expect(
+        () => decodeAccount('Not Valid', _CallerPart.goesAs),
+        throwsA(
+          isA<Refusal>().having(
+            (r) => r.message,
+            'message',
+            '`goesAs` is not an account',
           ),
         ),
       );
@@ -46,6 +72,19 @@ void main() {
             (r) => r.message,
             'message',
             '`botPool` is not a bot pool',
+          ),
+        ),
+      );
+    });
+
+    test('names the part a caller passes', () {
+      expect(
+        () => decodeBotPool('Teams Pool', _CallerPart.pool),
+        throwsA(
+          isA<Refusal>().having(
+            (r) => r.message,
+            'message',
+            '`pool` is not a bot pool',
           ),
         ),
       );

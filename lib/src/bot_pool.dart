@@ -40,9 +40,14 @@ enum _BotPoolPart implements RefusablePart {
 
 Object? encodeBotPool(BotPool pool) => pool.name;
 
-BotPool decodeBotPool(Object? json) =>
+/// [json] as a bot pool, or a refusal of [part]. A caller reading the value
+/// from a key other than `botPool` passes its own part, naming that key.
+BotPool decodeBotPool(
+  Object? json, [
+  RefusablePart part = _BotPoolPart.botPool,
+]) =>
     switch (json) {
       final String s => BotPool.parse(s),
       _ => null,
     } ??
-    (throw const Refusal.of(_BotPoolPart.botPool));
+    (throw Refusal.of(part));
