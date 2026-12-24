@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0
+
+- `decodeAccount` and `decodeBotPool` refuse with is_refusal_vocabulary's
+  `Refusal` instead of a bare `FormatException`. A `Refusal` is still a
+  `FormatException`, so an `on FormatException` catch still catches it. Its
+  words come only from an enum in this package, so no text a sender wrote
+  can reach the message. They read `` `account` is not an account `` and
+  `` `botPool` is not a bot pool ``.
+- Breaking: the optional `field` argument of both decoders is removed. It
+  was the one run-time string that reached the message. A caller that wants
+  its own context wraps the refusal with `Refusal.within`.
+
 ## 0.2.0
 
 - The package is renamed from `is_sign_in_vocabulary` to

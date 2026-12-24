@@ -1,5 +1,6 @@
 import 'package:is_account_vocabulary/bot_pool.dart';
 import 'package:is_account_vocabulary/is_account_vocabulary.dart';
+import 'package:is_refusal_vocabulary/is_refusal_vocabulary.dart';
 import 'package:test/test.dart';
 
 /// A value a sender could paste in place of a name. Each refused value
@@ -7,9 +8,9 @@ import 'package:test/test.dart';
 /// so a message that repeated the value would hold it.
 const _secret = 'sk-planted-7f3a9c';
 
-/// Matches a [FormatException] whose message and source both leave out
+/// Matches a [Refusal] whose message and source both leave out
 /// [_secret].
-final _refusalWithoutSecret = isA<FormatException>()
+final _refusalWithoutSecret = isA<Refusal>()
     .having((e) => e.toString(), 'toString()', isNot(contains(_secret)))
     .having((e) => '${e.source}', 'source', isNot(contains(_secret)));
 
