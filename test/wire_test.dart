@@ -1,5 +1,4 @@
 import 'package:checked_json/checked_json.dart';
-import 'package:is_account_vocabulary/bot_pool.dart';
 import 'package:is_account_vocabulary/is_account_vocabulary.dart';
 import 'package:test/test.dart';
 
@@ -17,7 +16,7 @@ Matcher _refusal(String message) => throwsA(
 void main() {
   group('Account', () {
     test('round-trips', () {
-      final account = Account.parse('some-bot')!;
+      final account = Account.parse('some-account')!;
       expect(decodeAccount(JsonValue.parse(encodeAccount(account))), account);
     });
 
@@ -32,20 +31,6 @@ void main() {
       expect(
         () => decodeAccount(_goesAs(7)),
         _refusal('`allows.goesAs` is not an account'),
-      );
-    });
-  });
-
-  group('BotPool', () {
-    test('round-trips', () {
-      final pool = BotPool.parse('teams')!;
-      expect(decodeBotPool(JsonValue.parse(encodeBotPool(pool))), pool);
-    });
-
-    test('refuses an invalid name at the path it was read from', () {
-      expect(
-        () => decodeBotPool(_goesAs('Teams Pool')),
-        _refusal('`allows.goesAs` is not a bot pool'),
       );
     });
   });

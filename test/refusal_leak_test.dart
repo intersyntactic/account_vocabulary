@@ -1,5 +1,4 @@
 import 'package:checked_json/checked_json.dart';
-import 'package:is_account_vocabulary/bot_pool.dart';
 import 'package:is_account_vocabulary/is_account_vocabulary.dart';
 import 'package:test/test.dart';
 
@@ -25,13 +24,6 @@ void main() {
     test('decodeAccount refuses $description without repeating it', () {
       expect(
         () => decodeAccount(JsonValue.parse(json)),
-        throwsA(_refusalWithoutSecret),
-      );
-    });
-
-    test('decodeBotPool refuses $description without repeating it', () {
-      expect(
-        () => decodeBotPool(JsonValue.parse(json)),
         throwsA(_refusalWithoutSecret),
       );
     });

@@ -2,9 +2,11 @@
 
 ## 0.3.0
 
-- Breaking: `decodeAccount` and `decodeBotPool` take a checked_json
-  `JsonValue` instead of an `Object?` and a `field` string. A caller passes
-  the value as it read it, `allows.value('goesAs')`, and a refusal is a
+- Breaking: `BotPool`, `encodeBotPool`, `decodeBotPool` and the
+  `bot_pool.dart` library are removed. Bot pools are retired: nothing
+  leases an account from a pool.
+- Breaking: `decodeAccount` takes a checked_json `JsonValue` instead of an
+  `Object?` and a `field` string. A caller passes the value as it read it, `allows.value('goesAs')`, and a refusal is a
   `JsonFieldException` naming the whole path it was read from:
   `` `allows.goesAs` is not an account ``. The `field` string, the one
   run-time string that reached a refusal's message, is gone; a refusal's
