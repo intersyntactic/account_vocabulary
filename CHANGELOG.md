@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.0
+
+- Breaking: `BotPool`, `encodeBotPool`, `decodeBotPool` and the
+  `bot_pool.dart` library are removed. Bot pools are retired: nothing
+  leases an account from a pool.
+- Breaking: `decodeAccount` takes a checked_json `JsonValue` instead of an
+  `Object?` and a `field` string. A caller passes the value as it read it, `allows.value('goesAs')`, and a refusal is a
+  `JsonFieldException` naming the whole path it was read from:
+  `` `allows.goesAs` is not an account ``. The `field` string, the one
+  run-time string that reached a refusal's message, is gone; a refusal's
+  words are now the read's own constant keys and a constant phrase.
+- is_lint_rules' `no_format_exception_but_refusal` and
+  `no_bound_catch_but_refusal` are on.
+
 ## 0.2.0
 
 - The package is renamed from `is_sign_in_vocabulary` to

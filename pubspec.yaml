@@ -1,13 +1,15 @@
 name: is_account_vocabulary
 description: >-
   An account by name: which of the person's accounts on an outside platform
-  a request goes out as, never the secret, and the pool of bot accounts one
-  is leased from, with their JSON.
-version: 0.2.0
+  a request goes out as, never the secret, with its JSON.
+version: 0.3.0
 repository: https://github.com/intersyntactic/account_vocabulary
 
 environment:
   sdk: ^3.13.0
+
+dependencies:
+  checked_json: ^0.7.7
 
 dev_dependencies:
   analyzer: ^14.7.0
