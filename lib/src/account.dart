@@ -1,5 +1,5 @@
 /// One of the person's accounts on an outside platform, by name, such as
-/// `some-bot`: the name of one row in a driver's credentials table. Never
+/// `some-account`: the name of one row in a driver's credentials table. Never
 /// the secret: the driver holds that, so it reaches neither a tool nor the
 /// logbook.
 final class Account {
